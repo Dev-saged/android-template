@@ -83,7 +83,25 @@ jobs:
             put "$REPO" ".github/workflows/repomap.yml" .github/workflows/repomap.yml 'repomap-managed' 'repomap-managed'
             put "$REPO" "tools/repomap.py" tools/repomap.py 'docs/code-index.md' 'repomap-managed'
 
+            put "$REPO" "tools/ui_audit.py" tools/ui_audit.py 'ui-audit-managed' 'ui-audit-managed'
+            put "$REPO" ".claude/skills/compose-ui-motion/SKILL.md" .claude/skills/compose-ui-motion/SKILL.md 'compose-ui-motion-managed' 'compose-ui-motion-managed'
+            for KF in MotionSpecs ReducedMotion Staggered PressScale Skeleton Haptics; do
+              put "$REPO" ".claude/skills/compose-ui-motion/kit/$KF.kt" ".claude/skills/compose-ui-motion/kit/$KF.kt" 'compose-ui-motion-managed' 'compose-ui-motion-managed'
+            done
+
             CM=$(gh api "repos/$REPO/contents/CLAUDE.md" --jq '.content // empty' 2>/dev/null | base64 -d 2>/dev/null || true)
+            if [ -n "$CM" ] && ! echo "$CM" | grep -q 'compose-ui-motion'; then
+              echo "   ➕ CLAUDE.md: بوابة جودة الواجهة"
+              if [ "$DRY" != "true" ]; then
+                SHA=$(gh api "repos/$REPO/contents/CLAUDE.md" -q '.sha')
+                BR=$(gh api "repos/$REPO" -q '.default_branch')
+                { printf '%s\n' "$CM"; printf '\n## UI quality gate\n'; grep '^- UI quality gate' CLAUDE.md; printf -- '- Any UI or screen: load skill `design-system` first, then `compose-ui-motion`.\n'; } > /tmp/claude_ui.md
+                gh api -X PUT "repos/$REPO/contents/CLAUDE.md" -f message="docs: add UI quality gate to CLAUDE.md" \
+                  -f content="$(base64 -w0 /tmp/claude_ui.md)" -f branch="$BR" -f sha="$SHA" >/dev/null 2>/tmp/err.txt \
+                  && echo "      ✅ تم" || echo "      ❌ فشل: $(head -c 200 /tmp/err.txt)"
+                CM=$(cat /tmp/claude_ui.md)
+              fi
+            fi
             if [ -n "$CM" ]; then
               if echo "$CM" | grep -qi 'web-to-app\|webtoapp'; then echo "$REPO" >> /tmp/review.txt; fi
               if ! echo "$CM" | grep -q '## Token rules'; then

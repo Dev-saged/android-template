@@ -14,3 +14,6 @@
 
 ## Open issues
 - (لا شيء)
+
+## UI motion kit (v0.2.0)
+- `.claude/skills/compose-ui-motion/` (SKILL.md + kit/*.kt, placeholder package com.example.app) and `tools/ui_audit.py`; CLAUDE.md UI gate line; `apply-to-all-repos.yml` spreads them to old repos (manual run, needs GH_PAT). Kit Kotlin is not compiled here (no Android SDK): compile in a real project.
