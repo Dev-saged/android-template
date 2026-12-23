@@ -1,0 +1,123 @@
+# يبني APK على كل push. التوقيع: أسرار KEYSTORE_BASE64 / SIGNING_STORE_PASSWORD / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD.
+# بدون توقيع: APK بمفتاح مؤقت ولا يُنشر Release. كل push على فرع بتوقيع صحيح يحدّث "latest-build"،
+# وكل push على main يُنشر Release vX.Y.Z (من pubspec.yaml) مع version.json لقراءة التحديث داخل التطبيق.
+
+name: Build APK
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check project is present
+        id: check
+        run: |
+          if [ -f pubspec.yaml ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else
+            echo "ready=false" >> "$GITHUB_OUTPUT"; echo "::notice::لا مشروع Flutter بعد."; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.ready == 'true'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate platform folders and patch Android
+        if: steps.check.outputs.ready == 'true'
+        run: python3 tools/bootstrap.py "$(basename "$GITHUB_REPOSITORY")"
+
+      - name: Dependencies, analyze, test
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
+      - name: Prepare signing key
+        if: steps.check.outputs.ready == 'true' && env.KEYSTORE_BASE64 != ''
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        if: steps.check.outputs.ready == 'true'
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          BASE=$(jq -r '.base_code // 0' version.json 2>/dev/null || echo 0)
+          CODE=$((BASE + GITHUB_RUN_NUMBER))
+          NAME=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//; s/+.*//')
+          echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$CODE" >> "$GITHUB_ENV"
+          flutter build apk --release --build-name="$NAME" --build-number="$CODE" --dart-define=VERSION_CODE="$CODE"
+
+      - name: Collect APK
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          NAME=$(basename "$GITHUB_REPOSITORY")
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/${NAME}-v${VERSION_NAME}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/${NAME}-latest.apk"
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::warning::بلا أسرار توقيع: APK بمفتاح مؤقت، لن يُنشر Release."; fi
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: ${{ github.event.repository.name }}-APK-${{ github.run_number }}
+          path: dist/*-v*.apk
+          if-no-files-found: error
+
+      - name: Update "latest-build" release
+        if: steps.check.outputs.ready == 'true' && github.ref_type == 'branch' && env.KEYSTORE_BASE64 != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: آخر نسخة تجريبية
+          body: آخر APK بُني تلقائياً من الفرع ${{ github.ref_name }} (build ${{ github.run_number }}).
+          prerelease: true
+          files: dist/*-latest.apk
+
+      - name: Publish version release
+        if: steps.check.outputs.ready == 'true' && github.ref_name == 'main' && env.KEYSTORE_BASE64 != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          NAME=$(basename "$GITHUB_REPOSITORY")
+          TAG="v$VERSION_NAME"
+          NOTES="docs/releases/$TAG.md"
+          if [ ! -f "$NOTES" ]; then echo "## $NAME $VERSION_NAME" > /tmp/notes.md; NOTES=/tmp/notes.md; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/${NAME}-v${VERSION_NAME}.apk" --clobber
+            gh release edit "$TAG" --notes-file "$NOTES" --latest
+          else
+            gh release create "$TAG" "dist/${NAME}-v${VERSION_NAME}.apk" --title "$NAME $VERSION_NAME" --notes-file "$NOTES" --target "$(git rev-parse HEAD)" --latest
+          fi
+          jq -n --arg v "$VERSION_NAME" --argjson c "$VERSION_CODE" --arg apk "${NAME}-v${VERSION_NAME}.apk" --rawfile n "$NOTES" \
+            '{version:$v,code:$c,apk:$apk,notes:$n}' > dist/version.json
+          gh release upload "$TAG" dist/version.json --clobber
