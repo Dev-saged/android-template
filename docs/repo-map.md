@@ -17,3 +17,7 @@
 
 ## UI motion kit (v0.2.0)
 - `.claude/skills/compose-ui-motion/` (SKILL.md + kit/*.kt, placeholder package com.example.app) and `tools/ui_audit.py`; CLAUDE.md UI gate line; `apply-to-all-repos.yml` spreads them to old repos (manual run, needs GH_PAT). Kit Kotlin is not compiled here (no Android SDK): compile in a real project.
+
+## Flutter template (v0.3.0)
+- `flutter-template/` = قالب Flutter كامل (lib، اختبارات، build.yml، CLAUDE.md، مهارة flutter-ui-motion). `new-project.yml` بخيار kind=flutter يستبدل تخطيط المستودع به وينسخ tools/repomap.py وtools/ui_audit.py وworkflows الفهرسة والفك. تم التحقق محلياً: analyze + 26 اختباراً + APK release (minSdk 26، INTERNET، التسمية)؛ لم يُشغَّل new-project.yml فعلياً بعد.
+- tools/repomap.py يدعم رموز Dart؛ tools/ui_audit.py يدقّق Kotlin وDart.

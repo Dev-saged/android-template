@@ -20,6 +20,11 @@ on:
         description: 'مستودع خاص'
         type: boolean
         default: true
+      kind:
+        description: 'نوع المشروع (flutter للجديد، android للمشاريع Kotlin القديمة)'
+        type: choice
+        options: [flutter, android]
+        default: flutter
       copy_signing:
         description: 'انسخ أسرار التوقيع من هذا المستودع (نفس المفتاح لكل التطبيقات)'
         type: boolean
@@ -39,6 +44,7 @@ jobs:
       DESC: ${{ inputs.description }}
       PRIVATE: ${{ inputs.private }}
       COPY_SIGNING: ${{ inputs.copy_signing }}
+      KIND: ${{ inputs.kind }}
       TEMPLATE: ${{ github.repository }}
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
@@ -65,6 +71,28 @@ jobs:
           gh repo create "$OWNER/$NAME" --template "$TEMPLATE" $VIS --description "$DESC"
           echo "OWNER=$OWNER" >> "$GITHUB_ENV"
 
+      - name: Switch to Flutter layout
+        if: inputs.kind == 'flutter'
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            gh repo clone "$OWNER/$NAME" /tmp/fl -- --depth 1 >/dev/null 2>&1 && [ -f /tmp/fl/CLAUDE.md ] && break
+            rm -rf /tmp/fl; sleep 5
+          done
+          [ -f /tmp/fl/CLAUDE.md ] || { echo "::error::تعذّر استنساخ المستودع الجديد"; exit 1; }
+          gh repo clone "$TEMPLATE" /tmp/tpl -- --depth 1 >/dev/null 2>&1
+          cd /tmp/fl
+          git rm -rq .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/tpl/flutter-template/. .
+          mkdir -p tools .github/workflows
+          cp /tmp/tpl/tools/repomap.py /tmp/tpl/tools/ui_audit.py tools/
+          cp /tmp/tpl/.github/workflows/repomap.yml /tmp/tpl/.github/workflows/unpack-zip.yml .github/workflows/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "chore: switch to Flutter template layout"
+          git push origin HEAD
+
       - name: Fill project name in rule files
         run: |
           for i in 1 2 3 4 5 6 7 8 9 10; do
@@ -74,6 +102,9 @@ jobs:
           [ -f /tmp/newrepo/CLAUDE.md ] || { echo "::error::تعذّر استنساخ المستودع الجديد"; exit 1; }
           cd /tmp/newrepo
           sed -i "s/{{PROJECT_NAME}}/$NAME/g" CLAUDE.md docs/repo-map.md .claude/session-handoff.md version.json
+          if [ "$KIND" = "flutter" ]; then
+            sed -i "s/{{PROJECT_NAME}}/$NAME/g" pubspec.yaml lib/config/brand_config.dart
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

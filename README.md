@@ -1,4 +1,7 @@
-# قالب مشروع Android
+# قالب المشاريع (Flutter للجديد، Kotlin للقديم)
+
+**مشروع جديد = Flutter.** من Actions شغّل «New project from template» واختر `kind = flutter` (الافتراضي): يُنشئ مستودعاً بقالب `flutter-template/` (هيكل RTL، محرك وحدات، حزمة حركة، تحديث، بناء APK موقّع، مهارة `flutter-ui-motion`). اختر `android` فقط لمشروع Kotlin قديم.
+
 
 يُستخدم كـ**Template** عند إنشاء أي مستودع جديد: GitHub → New repository → Repository template → اختر هذا المستودع.
 
