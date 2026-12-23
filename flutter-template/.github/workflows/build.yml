@@ -1,6 +1,6 @@
 # يبني APK على كل push. التوقيع: أسرار KEYSTORE_BASE64 / SIGNING_STORE_PASSWORD / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD.
-# بدون توقيع: APK بمفتاح مؤقت ولا يُنشر Release. كل push على فرع بتوقيع صحيح يحدّث "latest-build"،
-# وكل push على main يُنشر Release vX.Y.Z (من pubspec.yaml) مع version.json لقراءة التحديث داخل التطبيق.
+# بدون توقيع: APK بمفتاح مؤقت ولا يُنشر Release. الفروع تبني وتختبر فقط؛ كل push على main بتوقيع صحيح يحدّث "latest-build"
+# ويُنشر Release vX.Y.Z (من pubspec.yaml) مع version.json لقراءة التحديث داخل التطبيق.
 
 name: Build APK
 
@@ -93,12 +93,12 @@ jobs:
           if-no-files-found: error
 
       - name: Update "latest-build" release
-        if: steps.check.outputs.ready == 'true' && github.ref_type == 'branch' && env.KEYSTORE_BASE64 != ''
+        if: steps.check.outputs.ready == 'true' && github.ref_name == 'main' && env.KEYSTORE_BASE64 != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-build
           name: آخر نسخة تجريبية
-          body: آخر APK بُني تلقائياً من الفرع ${{ github.ref_name }} (build ${{ github.run_number }}).
+          body: آخر APK بُني تلقائياً من main (build ${{ github.run_number }}).
           prerelease: true
           files: dist/*-latest.apk
 

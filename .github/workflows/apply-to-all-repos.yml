@@ -2,6 +2,7 @@
 #  - unpack-zip.yml       (يُحدَّث إن كانت نسخة قديمة منّا)
 #  - repomap.yml + tools/repomap.py  (فهرس الكود التلقائي لتوفير التوكينز)
 #  - قسم "Token rules" يُضاف لـCLAUDE.md إن وُجد ولم يكن فيه
+#  - خطوات النشر (latest-build / gh release) المشروطة بـ ref_type == 'branch' تُقصر على main
 # آمن للتكرار: يتجاوز المحدَّث والملفات المخصّصة والـforks والمؤرشف وهذا المستودع.
 # مستودعات CLAUDE.md فيها WebToApp/web-to-app تُسرد في النهاية للمراجعة ولا تُعدَّل تلقائياً.
 #
@@ -94,6 +95,22 @@ jobs:
             done
 
             fi
+
+            # النشر للمستخدمين من main فقط: خطوات latest-build والإصدار المشروطة بأي فرع تُقصر على main.
+            for WF in $(gh api "repos/$REPO/contents/.github/workflows" --jq '.[].name' 2>/dev/null); do
+              WP=".github/workflows/$WF"
+              WC=$(gh api "repos/$REPO/contents/$WP" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || true)
+              echo "$WC" | grep -qE 'latest-build|gh release|action-gh-release' || continue
+              echo "$WC" | grep -qE "^ *if:.*github\.ref_type == 'branch'" || continue
+              echo "   🔄 $WP: النشر من main فقط"
+              [ "$DRY" = "true" ] && continue
+              printf '%s\n' "$WC" | sed -E "/^ *if:/ s/github\.ref_type == 'branch'/github.ref == 'refs\/heads\/main'/" > /tmp/wf.yml
+              WSHA=$(gh api "repos/$REPO/contents/$WP" -q '.sha')
+              WBR=$(gh api "repos/$REPO" -q '.default_branch')
+              gh api -X PUT "repos/$REPO/contents/$WP" -f message="ci: publish releases from main only" \
+                -f content="$(base64 -w0 /tmp/wf.yml)" -f branch="$WBR" -f sha="$WSHA" >/dev/null 2>/tmp/err.txt \
+                && echo "      ✅ تم" || echo "      ❌ فشل: $(head -c 200 /tmp/err.txt)"
+            done
 
             CM=$(gh api "repos/$REPO/contents/CLAUDE.md" --jq '.content // empty' 2>/dev/null | base64 -d 2>/dev/null || true)
             if [ -n "$ANDROID" ] && [ -n "$CM" ] && ! echo "$CM" | grep -q 'compose-ui-motion'; then
