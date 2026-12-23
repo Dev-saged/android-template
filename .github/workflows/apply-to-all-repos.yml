@@ -115,9 +115,21 @@ jobs:
                 if [ "$DRY" != "true" ]; then
                   SHA=$(gh api "repos/$REPO/contents/CLAUDE.md" -q '.sha')
                   BR=$(gh api "repos/$REPO" -q '.default_branch')
-                  { printf '%s\n' "$CM"; printf '\n'; sed -n '/^## Token rules/,/^## Edit rules/p' CLAUDE.md | sed '$d'; } > /tmp/claude_new.md
+                  { printf '%s\n' "$CM"; printf '\n'; sed -n '/^## Token rules/,/^## Working rules/p' CLAUDE.md | sed '$d'; } > /tmp/claude_new.md
                   gh api -X PUT "repos/$REPO/contents/CLAUDE.md" -f message="docs: add token rules to CLAUDE.md" \
                     -f content="$(base64 -w0 /tmp/claude_new.md)" -f branch="$BR" -f sha="$SHA" >/dev/null 2>/tmp/err.txt \
+                    && echo "      ✅ تم" || echo "      ❌ فشل: $(head -c 200 /tmp/err.txt)"
+                  CM=$(cat /tmp/claude_new.md)
+                fi
+              fi
+              if ! echo "$CM" | grep -q '^## Working rules'; then
+                echo "   ➕ CLAUDE.md: قسم Working rules"
+                if [ "$DRY" != "true" ]; then
+                  SHA=$(gh api "repos/$REPO/contents/CLAUDE.md" -q '.sha')
+                  BR=$(gh api "repos/$REPO" -q '.default_branch')
+                  { printf '%s\n\n' "$CM"; sed -n '/^## Working rules/,/^## Edit rules/p' CLAUDE.md | sed '$d'; } > /tmp/claude_wr.md
+                  gh api -X PUT "repos/$REPO/contents/CLAUDE.md" -f message="docs: add working rules to CLAUDE.md [skip ci]" \
+                    -f content="$(base64 -w0 /tmp/claude_wr.md)" -f branch="$BR" -f sha="$SHA" >/dev/null 2>/tmp/err.txt \
                     && echo "      ✅ تم" || echo "      ❌ فشل: $(head -c 200 /tmp/err.txt)"
                 fi
               fi
