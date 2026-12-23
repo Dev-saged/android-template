@@ -4,15 +4,15 @@
 
 <!-- repomap:auto:start (tools/repomap.py — لا تعدّل يدوياً) -->
 ## Code index (auto)
-> 38 ملفاً · 2553 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
-> الأكبر: app_icons.dart 163 · apply-to-all-repos.yml 159 · generic_list.dart 157 · repomap.py 151 · app_shell.dart 138 · new-project.yml 126 · build.yml 124 · ui_audit.py 110
+> 38 ملفاً · 2556 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
+> الأكبر: app_icons.dart 163 · apply-to-all-repos.yml 162 · generic_list.dart 157 · repomap.py 151 · app_shell.dart 138 · new-project.yml 126 · build.yml 124 · ui_audit.py 110
 
 ### ./
 - CLAUDE.md (55)
 - README.md (25)
 - version.json (5)
 ### .github/workflows/
-- apply-to-all-repos.yml (159)
+- apply-to-all-repos.yml (162)
 - build.yml (104)
 - new-project.yml (126)
 - repomap.yml (41)
