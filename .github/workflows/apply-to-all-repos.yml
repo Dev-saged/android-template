@@ -101,6 +101,9 @@ jobs:
               WP=".github/workflows/$WF"
               WC=$(gh api "repos/$REPO/contents/$WP" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || true)
               echo "$WC" | grep -qE 'latest-build|gh release|action-gh-release' || continue
+              if ! echo "$WC" | grep -qE "refs/heads/main|ref_name == 'main'|branches: *\[ *main|ref_type == 'branch'|tags:"; then
+                echo "   ⚠  $WP ينشر بلا شرط فرع: يحتاج مراجعة يدوية"; echo "$REPO ($WP)" >> /tmp/review.txt; continue
+              fi
               echo "$WC" | grep -qE "^ *if:.*github\.ref_type == 'branch'" || continue
               echo "   🔄 $WP: النشر من main فقط"
               [ "$DRY" = "true" ] && continue
