@@ -88,7 +88,7 @@ jobs:
             ANDROID=""
             gh api "repos/$REPO/contents/gradle.properties" --jq '.sha' 2>/dev/null | grep -Eq '^[0-9a-f]{40}$' && ANDROID=1
             if [ -n "$ANDROID" ]; then
-            put "$REPO" "tools/ui_audit.py" tools/ui_audit.py 'ui-audit-managed-v2' 'ui-audit-managed'
+            put "$REPO" "tools/ui_audit.py" tools/ui_audit.py 'ui-audit-managed-v3' 'ui-audit-managed'
             put "$REPO" ".claude/skills/compose-ui-motion/SKILL.md" .claude/skills/compose-ui-motion/SKILL.md 'compose-ui-motion-managed' 'compose-ui-motion-managed'
             for KF in MotionSpecs ReducedMotion Staggered PressScale Skeleton Haptics; do
               put "$REPO" ".claude/skills/compose-ui-motion/kit/$KF.kt" ".claude/skills/compose-ui-motion/kit/$KF.kt" 'compose-ui-motion-managed' 'compose-ui-motion-managed'
