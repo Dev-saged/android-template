@@ -4,8 +4,8 @@
 
 <!-- repomap:auto:start (tools/repomap.py — لا تعدّل يدوياً) -->
 ## Code index (auto)
-> 38 ملفاً · 2556 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
-> الأكبر: app_icons.dart 163 · apply-to-all-repos.yml 162 · generic_list.dart 157 · repomap.py 151 · app_shell.dart 138 · new-project.yml 126 · build.yml 124 · ui_audit.py 110
+> 39 ملفاً · 2785 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
+> الأكبر: ui_audit.py 221 · app_icons.dart 163 · apply-to-all-repos.yml 162 · generic_list.dart 157 · repomap.py 151 · app_shell.dart 138 · new-project.yml 126 · build.yml 124
 
 ### ./
 - CLAUDE.md (55)
@@ -61,5 +61,6 @@
 - bootstrap.py (86): snake, generate, patch_gradle, patch_manifest, main
 ### tools/
 - repomap.py (151): files, symbols, build, main
-- ui_audit.py (110): kt_files, audit, top, render, main
+- test_ui_audit.py (118): project, SharedComponents, ReducedMotion, FalsePositives
+- ui_audit.py (221): waived, code_files, chunks, call_rx, movers, indeterminate, missing_desc +5
 <!-- repomap:auto:end -->
