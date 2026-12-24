@@ -66,6 +66,10 @@ class ReducedMotion(unittest.TestCase):
         rep = project({"ui/A.kt": "fun x() {\n    if (rememberMotionEnabled()) haptic.performHapticFeedback(LongPress)\n}\n"})
         self.assertEqual(rep["ignores_reduced"], [])
 
+    def test_waived_frame_wait_passes(self):
+        rep = project({"ui/A.kt": "import androidx.compose.runtime.withFrameNanos\nsuspend fun s() {\n    withFrameNanos { } // ui-audit-ok: measuring only\n}\n"})
+        self.assertEqual(rep["ignores_reduced"], [])
+
     def test_flutter_animations_need_a_check(self):
         rep = project({"lib/a.dart": "class HomePage extends StatelessWidget {\n  Widget build() => AnimatedOpacity();\n}\n"})
         self.assertEqual(rep["ignores_reduced"], ["lib/a.dart"])
