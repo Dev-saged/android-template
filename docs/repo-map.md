@@ -24,3 +24,6 @@
 
 ## Working rules (v0.3.1)
 - قسم `## Working rules` في CLAUDE.md وflutter-template/CLAUDE.md هو المرجع عند التعارض مع سطر أقدم؛ apply-to-all-repos.yml ينسخه من CLAUDE.md إلى بقية المستودعات (بين عنواني Working rules وEdit rules، فلا تغيّر الترتيب).
+
+## Composition check (v0.4.0)
+- قسما Composition check وDesign tools متطابقان في compose-ui-motion وflutter-ui-motion؛ أي تعديل يُكتب في الاثنين. الوسم `compose-ui-motion-v2` هو ما يقرر التحديث في apply-to-all-repos.yml: ارفع رقمه عند كل تغيير.
