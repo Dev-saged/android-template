@@ -65,8 +65,8 @@ jobs:
             fi
             if [ "$DRY" = "true" ]; then return 0; fi
             branch=$(gh api "repos/$repo" -q '.default_branch')
-            # المهارات توثيق فقط: لا تُطلق بناءً ولا إصداراً
-            local note=""; case "$path" in .claude/*) note=" [skip ci]";; esac
+            # المهارات وأداة الفحص لا تدخل التطبيق: لا تُطلق بناءً ولا إصداراً
+            local note=""; case "$path" in .claude/*|tools/ui_audit.py) note=" [skip ci]";; esac
             if gh api -X PUT "repos/$repo/contents/$path" -f message="ci: add/update $path$note" \
                  -f content="$(base64 -w0 "$local_file")" -f branch="$branch" "${args[@]}" >/dev/null 2>/tmp/err.txt; then
               echo "      ✅ تم"
