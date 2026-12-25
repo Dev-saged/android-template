@@ -27,6 +27,28 @@ fun ListCard(title: String) {
 '''
 
 
+class TemplateSigns(unittest.TestCase):
+    def test_gradients_glass_and_default_look_are_counted(self):
+        rep = project({"ui/Home.kt": "import androidx.compose.ui.draw.blur\nval a = Brush.linearGradient(x)\n"
+                                     "val m = Modifier.blur(8.dp)\nval c = Color(0xFF6200EE)\n"})
+        signs = rep["template_signs"]
+        self.assertEqual([sum(signs[k].values()) for k in ("gradients", "glass", "default_look")], [1, 1, 1])
+
+    def test_stock_icons_are_reported_but_an_own_icons_object_is_not(self):
+        stock = project({"ui/A.kt": "import androidx.compose.material.icons.Icons\nIcon(Icons.Default.Add, null)\n"})
+        own = project({"ui/Icons.kt": "object Icons {\n val Add = 1\n}\n", "ui/A.kt": "Icon(Icons.Add, null)\n"})
+        self.assertEqual(sum(stock["template_signs"]["stock_icons"].values()), 1)
+        self.assertEqual(own["template_signs"]["stock_icons"], {})
+
+    def test_one_radius_everywhere_is_measured(self):
+        rep = project({"ui/A.kt": "RoundedCornerShape(16.dp)\n" * 9 + "RoundedCornerShape(4.dp)\n"})
+        self.assertEqual((rep["same_radius"]["value"], rep["same_radius"]["share"]), (16, 0.9))
+
+    def test_waiver_silences_a_deliberate_gradient(self):
+        rep = project({"ui/A.kt": "// ui-audit-ok: ضوء الشعار\nval a = Brush.linearGradient(x)\n"})
+        self.assertEqual(rep["template_signs"]["gradients"], {})
+
+
 class SharedComponents(unittest.TestCase):
     def test_screen_moving_through_a_component_is_not_flat(self):
         rep = project({"ui/Card.kt": CARD, "ui/Tools.kt": "@Composable\nfun ToolsScreen() {\n    ListCard(\"a\")\n}\n"})

@@ -1,11 +1,13 @@
 ---
 name: flutter-ui-motion
-description: Use for any new Flutter screen, any UI/UX/animation/transition work, and whenever asked to improve, review or audit how an existing Flutter app looks or feels. Runs the audit, applies the motion kit, passes the UI gate. Load after design-system.
+description: Use for any new Flutter screen, any UI/UX/animation/transition work, and whenever asked to improve, review or audit how an existing Flutter app looks or feels. Runs the audit, applies the motion kit, passes the UI gate. Load after signature-ui and design-system.
 ---
 <!-- flutter-ui-motion-managed -->
-<!-- flutter-ui-motion-v2 -->
+<!-- flutter-ui-motion-v3 -->
 
 # Flutter UI + motion gate
+
+`signature-ui` comes first: its 18 rules win over this file.
 
 Goal: every screen ships with real motion, real states and a measured look on the first delivery, in new projects and old ones.
 
