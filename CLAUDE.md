@@ -29,7 +29,7 @@ Where these differ from an older line in this file, these win.
 ## Workflow
 - Feature request: implement on branch `feature/<name>`; when to wait for approval is in Working rules.
 - New project: static prototype first (home screen, 3 directions, sample data, no logic), stop for my choice. Never rebuild the shell after approval.
-- Logo / brand mark / app icon: load skill `logo-design` first. Any UI or screen: load skill `design-system` first, then `compose-ui-motion` (`.claude/skills/compose-ui-motion`).
+- Logo / brand mark / app icon: load skill `logo-design` first. Any UI or screen: load skill `signature-ui` first (the 18 foundation rules and the fingerprint), then `design-system`, then `compose-ui-motion` (`.claude/skills/compose-ui-motion`).
 - UI quality gate: any new screen, and any request to improve/review/polish an existing project, runs `python3 tools/ui_audit.py` first, installs the motion kit if missing, and passes the gate in `compose-ui-motion` before the work counts as done.
 - Session end: rewrite `.claude/session-handoff.md` (no length limit): state, decisions, open issues, next step.
 - Version: bump VERSION_NAME in gradle.properties + version.json on substantive changes. Release notes in `docs/releases/vX.Y.Z.md` (الإضافات / المميزات / الإصلاحات).

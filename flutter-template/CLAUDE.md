@@ -29,7 +29,7 @@ Where these differ from an older line in this file, these win.
 ## Workflow
 - Feature request: implement on branch `feature/<name>`; when to wait for approval is in Working rules.
 - New project: static prototype first (home screen, 3 directions, sample data, no logic), stop for my choice. Never rebuild the shell after approval.
-- Logo / brand mark / app icon: load skill `logo-design` first. Any UI or screen: load skill `design-system` first, then `flutter-ui-motion` (`.claude/skills/flutter-ui-motion`).
+- Logo / brand mark / app icon: load skill `logo-design` first. Any UI or screen: load skill `signature-ui` first (the 18 foundation rules and the fingerprint), then `design-system`, then `flutter-ui-motion` (`.claude/skills/flutter-ui-motion`).
 - UI quality gate: any new screen, and any request to improve/review/polish the project, runs `python3 tools/ui_audit.py` first and passes the gate in `flutter-ui-motion` before the work counts as done.
 - Session end: rewrite `.claude/session-handoff.md` (no length limit): state, decisions, open issues, next step.
 - Version: bump `version:` in `pubspec.yaml` (name+build) and `version.json` on substantive changes. Release notes in `docs/releases/vX.Y.Z.md` (الإضافات / المميزات / الإصلاحات).

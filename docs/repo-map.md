@@ -27,3 +27,6 @@
 
 ## Composition check (v0.4.0)
 - قسما Composition check وDesign tools متطابقان في compose-ui-motion وflutter-ui-motion؛ أي تعديل يُكتب في الاثنين. الوسم `compose-ui-motion-v2` هو ما يقرر التحديث في apply-to-all-repos.yml: ارفع رقمه عند كل تغيير.
+
+## signature-ui (v0.5.0)
+- `.claude/skills/signature-ui/SKILL.md` ونسخته المطابقة في flutter-template: عدّل الأولى ثم انسخها، وارفع وسم `signature-ui-v1` هنا وفي apply-to-all-repos.yml ليصل التحديث للمشاريع. سجل البصمات في الدماغ: `features/app-fingerprints.md`.
