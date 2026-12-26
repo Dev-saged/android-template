@@ -85,7 +85,7 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a /tmp/tpl/flutter-template/. .
           mkdir -p tools .github/workflows
-          cp /tmp/tpl/tools/repomap.py /tmp/tpl/tools/ui_audit.py tools/
+          cp /tmp/tpl/tools/repomap.py /tmp/tpl/tools/ui_audit.py /tmp/tpl/tools/screens.py tools/
           cp /tmp/tpl/.github/workflows/repomap.yml /tmp/tpl/.github/workflows/unpack-zip.yml .github/workflows/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -6,7 +6,7 @@ name: Build APK
 
 on:
   push:
-    branches: ['**']
+    branches: ['**', '!screens']
   workflow_dispatch:
 
 permissions:
@@ -54,6 +54,14 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
+
+      # الصور من test/screens_test.dart، تُفتح من الموبايل: github.com/<المالك>/<المستودع>/tree/screens
+      - name: Publish screens gallery
+        if: always() && steps.check.outputs.ready == 'true'
+        continue-on-error: true
+        run: |
+          python3 -m pip install -q --break-system-packages pillow
+          python3 tools/screens.py publish build/screens
 
       - name: Prepare signing key
         if: steps.check.outputs.ready == 'true' && env.KEYSTORE_BASE64 != ''
@@ -119,5 +127,6 @@ jobs:
             gh release create "$TAG" "dist/${NAME}-v${VERSION_NAME}.apk" --title "$NAME $VERSION_NAME" --notes-file "$NOTES" --target "$(git rev-parse HEAD)" --latest
           fi
           jq -n --arg v "$VERSION_NAME" --argjson c "$VERSION_CODE" --arg apk "${NAME}-v${VERSION_NAME}.apk" --rawfile n "$NOTES" \
-            '{version:$v,code:$c,apk:$apk,notes:$n}' > dist/version.json
+            --arg s "$(sha256sum "dist/${NAME}-v${VERSION_NAME}.apk" | cut -d' ' -f1)" \
+            '{version:$v,code:$c,apk:$apk,notes:$n,sha256:$s}' > dist/version.json
           gh release upload "$TAG" dist/version.json --clobber
