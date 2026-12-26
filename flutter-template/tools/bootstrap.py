@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # flutter-bootstrap-managed
 """يولّد مجلدي android وios إن لم يوجدا ثم يعدّل إعدادات أندرويد (idempotent):
-minSdk 26، توقيع الإصدار من متغيرات البيئة، صلاحية الإنترنت، اسم التطبيق.
+minSdk 26، توقيع الإصدار من متغيرات البيئة، صلاحيات الإنترنت والتثبيت، اسم التطبيق، وجسر التحديث من native/android.
 الاستخدام: python3 tools/bootstrap.py [اسم_المشروع]   (يشتق applicationId = dev.saged.<اسم>.app)"""
 import os
 import re
@@ -62,10 +62,31 @@ def patch_gradle():
 def patch_manifest(label):
     path = os.path.join(ROOT, "android", "app", "src", "main", "AndroidManifest.xml")
     text = open(path, encoding="utf-8").read()
-    if "android.permission.INTERNET" not in text:
-        text = text.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
+    for perm in ("INTERNET", "REQUEST_INSTALL_PACKAGES", "UPDATE_PACKAGES_WITHOUT_USER_ACTION"):
+        if f'android.permission.{perm}"' not in text:
+            text = text.replace("<application", f'<uses-permission android:name="android.permission.{perm}"/>\n    <application', 1)
+    if ".UpdateInstallReceiver" not in text:
+        text = text.replace("</application>", '    <receiver android:name=".UpdateInstallReceiver" android:exported="false"/>\n    </application>', 1)
     text = re.sub(r'android:label="[^"]*"', f'android:label="{label}"', text, count=1)
     open(path, "w", encoding="utf-8").write(text)
+
+
+def patch_native():
+    base = os.path.join(ROOT, "android", "app", "src", "main", "kotlin")
+    path = next((os.path.join(d, "MainActivity.kt") for d, _, f in os.walk(base) if "MainActivity.kt" in f), None)
+    if path is None:
+        sys.exit("bootstrap: MainActivity.kt غير موجود")
+    text = open(path, encoding="utf-8").read()
+    package = re.search(r"^package\s+(\S+)", text, re.M).group(1)
+    names = ["UpdateChannel.kt"]
+    if "UpdateChannel(" not in text:
+        if re.search(r"class MainActivity\s*:\s*FlutterActivity\(\)\s*(\{\s*\})?\s*$", text):
+            names.append("MainActivity.kt")
+        else:
+            print("::warning::MainActivity معدّل: أضف UpdateChannel(this, flutterEngine.dartExecutor.binaryMessenger) في configureFlutterEngine")
+    for name in names:
+        source = open(os.path.join(ROOT, "native", "android", name), encoding="utf-8").read()
+        open(os.path.join(os.path.dirname(path), name), "w", encoding="utf-8").write(source.replace("{{PACKAGE}}", package))
 
 
 def main():
@@ -78,6 +99,7 @@ def main():
     if m and "{{" not in m.group(1):
         label = m.group(1)
     patch_manifest(label)
+    patch_native()
     print(f"bootstrap ok: {name}")
 
 

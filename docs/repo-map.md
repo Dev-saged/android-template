@@ -33,3 +33,7 @@
 
 ## Curated skills (v0.6.0)
 - `ponytail` و`break-ui` في `.claude/skills` ونسختهما في flutter-template (عدّل الأولى وانسخها، وارفع رقم الوسم هنا وفي apply-to-all-repos.yml). سبب اختيارهما من 25 إضافة: `features/plugins.md` في الدماغ.
+
+## In-app update + screens gallery (v0.7.0)
+- تحديث Flutter: `flutter-template/lib/update/` + `flutter-template/native/android/` ينسخها `bootstrap.py` داخل حزمة MainActivity (آمن للتكرار). الملفات في files/updates باسم `v<إصدار>-<بناء>.apk`، وتُحذف عند أول فتح بعد التثبيت. build.yml يضيف sha256 إلى version.json.
+- صور الشاشات: `tools/screens.py` و`.github/workflows/screens.yml` (الوسم `screens-managed-v1`: ارفع رقمه في الملفين وفي apply-to-all-repos.yml عند أي تعديل). اختبارات ترسم الشاشات إن وُجدت، وإلا محاكٍ بلا إنترنت يضغط شريط التنقل فقط. منفصل عن build.yml فلا يوقفه. مجرَّب فعلياً على لَمَّة (محاكي) وبرق (اختبارات). الاختبارات: `tools/test_screens.py`.

@@ -93,6 +93,9 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: pick(BrandConfig.card),
         indicatorColor: scheme.primary.withValues(alpha: 0.14),
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
+              color: s.contains(WidgetState.selected) ? scheme.primary : pick(BrandConfig.mute),
+            )),
         height: 68,
       ),
     );

@@ -8,12 +8,13 @@ import '../config/brand_config.dart';
 const int currentVersionCode = int.fromEnvironment('VERSION_CODE', defaultValue: 0);
 
 class UpdateInfo {
-  const UpdateInfo({required this.version, required this.code, required this.apkUrl, required this.notes});
+  const UpdateInfo({required this.version, required this.code, required this.apkUrl, required this.notes, this.sha256 = ''});
 
   final String version;
   final int code;
   final String apkUrl;
   final String notes;
+  final String sha256;
 }
 
 /// يقرأ version.json من آخر Release (يرفعه build.yml) ويقارن رقم البناء. أي فشل = لا تحديث، بلا انهيار.
@@ -45,11 +46,13 @@ class UpdateChecker {
     final tag = 'v$version';
     final file = apk is String && apk.isNotEmpty ? apk : '${repo.split('/').last}-$tag.apk';
     final notes = json['notes'];
+    final sha = json['sha256'];
     return UpdateInfo(
       version: version,
       code: code,
       apkUrl: 'https://github.com/$repo/releases/download/$tag/$file',
       notes: notes is String ? notes : '',
+      sha256: sha is String ? sha : '',
     );
   }
 

@@ -5,7 +5,8 @@
 - الهيكل والتنقل: lib/ui/shell/app_shell.dart
 - محرك الوحدات: lib/schema/module_schema.dart + lib/ui/engine/generic_list.dart, generic_detail.dart
 - الحركة: lib/ui/motion/ (StaggeredEntrance, PressScale, Skeleton, AnimatedNumber, Haptics, MotionSpecs)
-- الأيقونات: lib/ui/icons/app_icons.dart · التحديث: lib/update/
+- الأيقونات: lib/ui/icons/app_icons.dart · التحديث: lib/update/ (update_checker يقرأ version.json، update_manager الحالات والتنزيل المستأنف والتنظيف، update_banner العرض، update_installer القناة) + native/android/*.kt (الفحص والتثبيت، ينسخها bootstrap.py)
+- صور الشاشات: test/screens_test.dart (سطر في screens لكل شاشة جديدة) + tools/screens.py ← فرع screens في GitHub
 - البناء: tools/bootstrap.py (يولّد android/ios ويعدّل التوقيع وminSdk 26) + .github/workflows/build.yml
 
 ## قرارات
@@ -14,9 +15,10 @@
 - لا حزمة حالة ولا تخزين محلي حتى تطلبهما ميزة؛ drift عند الحاجة لقاعدة بيانات.
 
 ## Solved bugs (never reintroduce)
-- (العَرَض، السبب الجذري، الإصلاح)
+- أيقونة التبويب المحدد شبه مخفية: Material يلوّنها بـonSecondaryContainer غير المعرّف في لوحتنا؛ iconTheme صريح في app_theme.dart.
 
 ## Open issues
-- التحديث داخل التطبيق يفتح رابط الـAPK في المتصفح؛ التنزيل والتثبيت من داخل التطبيق (مجلد منظم يُحذف بعد التثبيت) لم يُنفَّذ بعد.
+- التحديث داخل التطبيق يحتاج أن يكون الـRelease عاماً: في مستودع خاص يعود GitHub بـ404 فلا يظهر تحديث.
+- التثبيت من داخل التطبيق لم يُجرَّب بعد على جهاز حقيقي (الاختبارات وبناء الـAPK فقط).
 - الخط: BrandConfig.fontFamily = null حتى ترفع ساجد خطوطه المرخّصة وتُضاف إلى assets.
 - iOS: المجلد يُولَّد لكنه لا يُبنى في CI قبل إعداد runner ماك.
