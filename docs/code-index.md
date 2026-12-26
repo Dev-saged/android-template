@@ -4,8 +4,8 @@
 
 <!-- repomap:auto:start (tools/repomap.py — لا تعدّل يدوياً) -->
 ## Code index (auto)
-> 48 ملفاً · 4084 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
-> الأكبر: ui_audit.py 256 · update_manager.dart 216 · screens.py 203 · update_manager_test.dart 189 · apply-to-all-repos.yml 181 · app_icons.dart 163 · generic_list.dart 157 · UpdateChannel.kt 156
+> 48 ملفاً · 4094 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
+> الأكبر: ui_audit.py 256 · update_manager.dart 216 · screens.py 208 · update_manager_test.dart 189 · apply-to-all-repos.yml 181 · app_icons.dart 163 · generic_list.dart 157 · UpdateChannel.kt 156
 
 ### ./
 - CLAUDE.md (57)
@@ -16,7 +16,7 @@
 - build.yml (104)
 - new-project.yml (126)
 - repomap.yml (41)
-- screens.yml (105)
+- screens.yml (110)
 - unpack-zip.yml (79)
 ### docs/
 - repo-map.md (40)
@@ -69,7 +69,7 @@
 - bootstrap.py (108): snake, generate, patch_gradle, patch_manifest, patch_native, main
 ### tools/
 - repomap.py (151): files, symbols, build, main
-- screens.py (203): run, shell, nodes, bounds, tabs, emulator, slug +2
+- screens.py (208): run, shell, nodes, bounds, tabs, emulator, slug +2
 - test_screens.py (64): node, Tabs, Publish
 - test_ui_audit.py (144): project, TemplateSigns, SharedComponents, ReducedMotion, FalsePositives
 - ui_audit.py (256): waived, code_files, chunks, call_rx, movers, indeterminate, missing_desc +5
