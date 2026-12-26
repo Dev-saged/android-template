@@ -30,3 +30,6 @@
 
 ## signature-ui (v0.5.0)
 - `.claude/skills/signature-ui/SKILL.md` ونسخته المطابقة في flutter-template: عدّل الأولى ثم انسخها، وارفع وسم `signature-ui-v1` هنا وفي apply-to-all-repos.yml ليصل التحديث للمشاريع. سجل البصمات في الدماغ: `features/app-fingerprints.md`.
+
+## Curated skills (v0.6.0)
+- `ponytail` و`break-ui` في `.claude/skills` ونسختهما في flutter-template (عدّل الأولى وانسخها، وارفع رقم الوسم هنا وفي apply-to-all-repos.yml). سبب اختيارهما من 25 إضافة: `features/plugins.md` في الدماغ.

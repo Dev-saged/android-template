@@ -93,6 +93,7 @@ jobs:
             put "$REPO" "tools/ui_audit.py" tools/ui_audit.py 'ui-audit-managed-v3.2' 'ui-audit-managed'
             put "$REPO" ".claude/skills/compose-ui-motion/SKILL.md" .claude/skills/compose-ui-motion/SKILL.md 'compose-ui-motion-v3' 'compose-ui-motion-managed'
             put "$REPO" ".claude/skills/signature-ui/SKILL.md" .claude/skills/signature-ui/SKILL.md 'signature-ui-v1' 'signature-ui-managed'
+            put "$REPO" ".claude/skills/break-ui/SKILL.md" .claude/skills/break-ui/SKILL.md 'break-ui-v1' 'break-ui-managed'
             for KF in MotionSpecs ReducedMotion Staggered PressScale Skeleton Haptics; do
               put "$REPO" ".claude/skills/compose-ui-motion/kit/$KF.kt" ".claude/skills/compose-ui-motion/kit/$KF.kt" 'compose-ui-motion-managed' 'compose-ui-motion-managed'
             done
@@ -144,6 +145,7 @@ jobs:
               fi
             fi
             if [ -n "$CM" ]; then
+              put "$REPO" ".claude/skills/ponytail/SKILL.md" .claude/skills/ponytail/SKILL.md 'ponytail-v1' 'ponytail-managed'
               if echo "$CM" | grep -qi 'web-to-app\|webtoapp'; then echo "$REPO" >> /tmp/review.txt; fi
               if ! echo "$CM" | grep -q '## Token rules'; then
                 echo "   ➕ CLAUDE.md: قسم Token rules"
