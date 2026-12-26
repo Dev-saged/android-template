@@ -90,8 +90,8 @@ jobs:
             ANDROID=""
             gh api "repos/$REPO/contents/gradle.properties" --jq '.sha' 2>/dev/null | grep -Eq '^[0-9a-f]{40}$' && ANDROID=1
             if [ -n "$ANDROID" ]; then
-            put "$REPO" "tools/screens.py" tools/screens.py 'screens-managed-v1' 'screens-managed'
-            put "$REPO" ".github/workflows/screens.yml" .github/workflows/screens.yml 'screens-managed-v1' 'screens-managed'
+            put "$REPO" "tools/screens.py" tools/screens.py 'screens-managed-v2' 'screens-managed'
+            put "$REPO" ".github/workflows/screens.yml" .github/workflows/screens.yml 'screens-managed-v2' 'screens-managed'
             put "$REPO" "tools/ui_audit.py" tools/ui_audit.py 'ui-audit-managed-v3.2' 'ui-audit-managed'
             put "$REPO" ".claude/skills/compose-ui-motion/SKILL.md" .claude/skills/compose-ui-motion/SKILL.md 'compose-ui-motion-v3' 'compose-ui-motion-managed'
             put "$REPO" ".claude/skills/signature-ui/SKILL.md" .claude/skills/signature-ui/SKILL.md 'signature-ui-v1' 'signature-ui-managed'
