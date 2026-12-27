@@ -36,7 +36,7 @@ Goal: someone opening the app sees a product made for its people, not a template
 
 **Use**
 12. Micro interactions, each with a job: confirm a press, show a result, explain where something went. Press, save, delete, success, pull and swipe are covered; one signature interaction for the app.
-13. Responsive. Works at 320 dp, 360 dp, 412 dp, tablet and landscape, with 200% font, RTL and mixed numbers. Nothing cut, nothing overlapping. Web also at 1280 and up.
+13. Responsive. Works at 320 dp, 360 dp, 412 dp, tablet and landscape, with 200% font, RTL and mixed numbers. Nothing cut, nothing overlapping. Web also at 1280 and up. Nothing is drawn under the status bar or the navigation/gesture bar: each gets its own solid band, sheets, dialogs and the keyboard included (sajed-brain/features/system-bars.md). Check and fix this in every UI build, review or polish, old or new repos, even when nobody mentions it.
 14. Accessibility. Text contrast 4.5:1 and large text 3:1, targets 48 dp, labels for the screen reader, visible focus, never colour alone, errors that say what to do.
 15. Loading speed. First useful content from local data under 1 s on a mid-range phone, skeleton only for real waits, images sized and cached, 60 fps scrolling, no heavy work on the main thread. Measure and report the number; never claim it.
 16. Short journeys. Write the main task as steps, then cut: no step that asks for what the app knows, sensible defaults, resume after interruption, undo instead of "are you sure". The most frequent task takes three taps or fewer from launch.
