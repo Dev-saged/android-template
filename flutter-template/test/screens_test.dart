@@ -53,6 +53,8 @@ Future<void> _shoot(WidgetTester tester, String name) async {
 Future<void> _open(WidgetTester tester, Widget app, {bool dark = false, double text = 1}) async {
   tester.view.physicalSize = const Size(780, 1688);
   tester.view.devicePixelRatio = 2;
+  // شريط حالة 24dp وأزرار تنقل 48dp: اللقطات تُثبت أن لا شيء تحتهما.
+  tester.view.padding = const FakeViewPadding(top: 48, bottom: 96);
   tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.view.reset);

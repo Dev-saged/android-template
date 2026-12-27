@@ -52,9 +52,10 @@ Fix what fails, two rounds at most, then say what is still weak.
 3. States: designed empty, loading (Skeleton, not a spinner), error with retry.
 4. Navigation: list to detail uses `Hero`; `PageRouteBuilder` only for a signature transition.
 5. KPI numbers use `AnimatedNumber`; one signature interaction per app, written in repo-map.
-6. Look: contrast >= 4.5:1, targets >= 48 dp, font scale 200% without overlap (no fixed heights on text containers), RTL mirrored (directional icons flip), dark mode, "remove animations" honoured.
-7. Proof: `flutter analyze` and `flutter test` green plus a widget or golden test of each new state; say exactly what was not verified (real device, iOS).
-8. Performance: no work in `build()`, `const` constructors, `RepaintBoundary` around continuous animations, animate transform/opacity only, test on a mid-range Android profile build.
+6. System bars: nothing drawn under the status bar or the navigation/gesture bar; `SystemBarsFrame` in `MaterialApp.builder` paints a solid band for each (sajed-brain/features/system-bars.md). Screenshot tests simulate the bars (`FakeViewPadding`). Check this in every review or polish, even when not asked.
+7. Look: contrast >= 4.5:1, targets >= 48 dp, font scale 200% without overlap (no fixed heights on text containers), RTL mirrored (directional icons flip), dark mode, "remove animations" honoured.
+8. Proof: `flutter analyze` and `flutter test` green plus a widget or golden test of each new state; say exactly what was not verified (real device, iOS).
+9. Performance: no work in `build()`, `const` constructors, `RepaintBoundary` around continuous animations, animate transform/opacity only, test on a mid-range Android profile build.
 
 ## 5. Choosing the animation API (smallest correct one)
 - One implicit property: `AnimatedContainer`, `AnimatedOpacity`, `AnimatedScale`, `AnimatedSize`.

@@ -49,9 +49,10 @@ Fix what fails, two rounds at most, then say what is still weak.
 3. States: designed empty, loading (skeleton, not a spinner) and error with retry.
 4. Navigation: card to detail uses a shared element; back supports the predictive gesture.
 5. Numbers in KPIs animate with `AnimatedContent`; one signature interaction per app, written in repo-map.
-6. Look: contrast >= 4.5:1, touch targets >= 48dp, font scale 200% without overlap, RTL mirrored, dark mode, "remove animations" honoured (no motion, no haptics).
-7. Proof: a real screenshot or preview of each changed screen, and `./gradlew testDebugUnitTest assembleDebug` green. Say exactly what was not verified.
-8. Performance: run the official `jetpack-compose-performance` skill on the screen if it is installed.
+6. System bars: nothing drawn under the status bar or the navigation/gesture bar. `enableEdgeToEdge(...)` plus a solid band for each (`windowInsetsTopHeight(WindowInsets.statusBars)` / `windowInsetsBottomHeight(WindowInsets.navigationBars)`), sheets with `contentWindowInsets`, `imePadding()` for fields (sajed-brain/features/system-bars.md). Check it in every review or polish, even when not asked.
+7. Look: contrast >= 4.5:1, touch targets >= 48dp, font scale 200% without overlap, RTL mirrored, dark mode, "remove animations" honoured (no motion, no haptics).
+8. Proof: a real screenshot or preview of each changed screen, and `./gradlew testDebugUnitTest assembleDebug` green. Say exactly what was not verified.
+9. Performance: run the official `jetpack-compose-performance` skill on the screen if it is installed.
 
 ## 5. Choosing the animation API (smallest correct one)
 - One value over time: `animateFloatAsState` / `animateDpAsState` / `animateColorAsState`.
